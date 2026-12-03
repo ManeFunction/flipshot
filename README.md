@@ -1,13 +1,19 @@
 # flipshot
 
-Grab one frame from a [Flipper Zero](https://flipperzero.one/)'s screen over USB serial and
-save it as a native-resolution (128x64) black & white PNG (optionally scaled up and painted in
-the Flipper's orange) - no qFlipper, no companion app,
-just a USB cable and this script.
+A small CLI that grabs one frame from a [Flipper Zero](https://flipperzero.one/)'s screen over USB serial and saves it as a
+native-resolution (128x64) black and white PNG, optionally scaled up and painted in the Flipper's orange. You need no
+qFlipper and no companion app: just a USB cable and flipshot.
 
-It's very good for manual UI prototyping and back-and-forth overpainting in apps like [Aseprite](https://store.steampowered.com/app/431730/Aseprite/), or as instant visual feedback so your AI can actually see your Flipper Zero's screen.
+```
+brew install manefunction/tap/flipshot
+```
+```
+pip install flipshot
+```
 
-Here are some examples:
+Use it to prototype UI by hand and paint over screenshots in apps like [Aseprite](https://store.steampowered.com/app/431730/Aseprite/), or as instant visual feedback, so your AI can see your Flipper Zero's screen.
+
+Some examples:
 
 ![](https://raw.githubusercontent.com/wiki/ManeFunction/flipshot/flipshot-1.png)&nbsp;&nbsp;![](https://raw.githubusercontent.com/wiki/ManeFunction/flipshot/flipshot-2.png)&nbsp;&nbsp;![](https://raw.githubusercontent.com/wiki/ManeFunction/flipshot/flipshot-3.png)&nbsp;&nbsp;![](https://raw.githubusercontent.com/wiki/ManeFunction/flipshot/flipshot-4.png)
 
@@ -15,39 +21,31 @@ Here are some examples:
 
 ## Installation
 
-**flipshot** is available from a variety of sources.
-`pip` or `brew` is recommended, because they have a convenient way to manage updates automatically.
+Install **flipshot** with `brew` or `pip` if you can: they also keep it up to date.
 
-1) **pip (Recommended for everyone with a Python environment)**
-    - You can check if you have Python installed by running `python --version` in the Terminal or cmd.
-    - For Mac and Linux users, there is a high chance that you already have Python installed on your system.
-    - For Windows users, you can download Python from the [official website](https://www.python.org/downloads/).
-    - After confirmation, install **flipshot** through the [PyPI](https://pypi.org/project/flipshot) package
-      manager, typing `pip install flipshot` in the Terminal. For Mac users, you may need to use `pip3` instead
-      of `pip`.
+1) **brew (Recommended for Mac and Linux users)**
+    - Run `brew tap manefunction/tap && brew trust manefunction/tap` in your terminal to add my tap (app source), if you haven't already.
+    - Run `brew install flipshot` to install the app.
     - Verify the installation with `flipshot --version`.
-    - You are perfect, you can use the app with `flipshot` from any folder in your system.
-2) **brew (Recommended for Mac and Linux users)**
-    - Type `brew tap manefunction/tap` in your Terminal to add my custom tap (app source) to your brew sources,
-      if you haven't already.
-    - Type `brew install flipshot` to install the application itself.
+    - That's it: run `flipshot` from any folder.
+2) **pip (Recommended for everyone with a Python environment)**
+    - Check that you have Python 3.10 or newer: run `python --version` in your terminal. Mac and Linux usually have it
+      already; on Windows, get it from the [official website](https://www.python.org/downloads/).
+    - Run `pip install flipshot` to install the app from [PyPI](https://pypi.org/project/flipshot). On a Mac you may
+      need `pip3` instead of `pip`.
     - Verify the installation with `flipshot --version`.
-    - You are perfect, you can use the app with `flipshot` from any folder in your system.
-3) **Python package (manual installation, for advanced users)**
-    - Clone the repository or download the source code from GitHub.
-    - Go to the folder with the script in your Terminal.
-    - Run `pip install .` to install `flipshot` to your system.
-    - Run `flipshot --version` to verify the script is working.
-4) **Ready-to-use Windows binary (for Windows users without Python)**
+    - That's it: run `flipshot` from any folder.
+3) **Ready-to-use Windows binary (for Windows users without Python)**
     - Download `flipshot.exe` from the [GitHub Releases](https://github.com/ManeFunction/flipshot/releases) page.
-    - Since it isn't code-signed, Windows SmartScreen may warn about an unrecognized publisher the first time
-      you run it — click "More info" → "Run anyway" to proceed.
-    - Open Command Prompt or PowerShell, `cd` to the folder with `flipshot.exe`, and run `.\flipshot.exe --version`
-      to verify it works.
-    - You are perfect, you can use the app with `.\flipshot.exe`.
-5) **Python script (manual usage, for advanced users)**
-    - If you are familiar with Python scripts, venv, and dependencies, you can simply clone the repository,
-      `pip3 install pyserial`, and run `src/flipshot.py` directly. Feel free to modify the script for yourself.
+    - It isn't code-signed, so the first time you run it, Windows SmartScreen may warn about an unrecognized
+      publisher. Click "More info" → "Run anyway".
+    - In Command Prompt or PowerShell, `cd` to the folder with `flipshot.exe` and run `.\flipshot.exe --version`.
+    - That's it: run `.\flipshot.exe` from that folder.
+4) **From source (for advanced users)**
+    - Clone the repository or download the source code from GitHub.
+    - Go to the folder with the code in your terminal and run `pip install .`
+    - Verify the installation with `flipshot --version`.
+    - Or run the script directly: `pip install pyserial`, then `python src/flipshot.py`. Change it as you like.
 
 
 ## Usage
@@ -81,11 +79,11 @@ vertical screen gives a 64x128 image.
 flipshot -b
 flipshot -b 20 250
 flipshot --burst -1 100
-flipshot -s 4 -p    // the same format (visually) qFlipper do
+flipshot -s 4 -p    # looks the same as a qFlipper screenshot
 ```
 
-Close qFlipper or any other serial terminal connected to the Flipper before running flipshot —
-only one process can hold the serial port at a time.
+Close qFlipper or any other serial terminal connected to the Flipper before you run flipshot: only one process can
+hold the serial port at a time.
 
 
 ## PNG format
@@ -111,6 +109,9 @@ USB-serial connection qFlipper uses, requests a screen-stream frame and the devi
 name, and encodes the resulting 1-bit framebuffer as a PNG — all with the Python standard
 library plus [pyserial](https://pypi.org/project/pyserial/); no image library required.
 
+## Author
+
+flipshot is made by Ilia Petrov-Komotskii ([Mane Function](https://github.com/ManeFunction)). If it saves you time, you can [support it on GitHub Sponsors](https://github.com/sponsors/ManeFunction).
 
 ## Repository info
 
